@@ -1027,6 +1027,12 @@ class Installer(object):
                 else:
                     self.logger.info(line)
             process.wait()
+            # Close the log file before copying it, otherwise buffered
+            # output is not yet written and the copy ends up truncated.
+            # Close it before the returncode check too, so the log of a
+            # failed run is complete.
+            if logf is not None:
+                logf.close()
             assert process.returncode == 0, f"ansible run for playbook {playbook} failed"
             if logf is not None:
                 shutil.copy(ans_cfg['logfile'], os.path.join(self.photon_root, "var/log"))
