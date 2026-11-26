@@ -1019,8 +1019,15 @@ class Installer(object):
             if ans_cfg.get('logfile', None) is not None:
                 logf = open(ans_cfg['logfile'], "wt")
 
+            # The chroot connection supports pipelining: each module is
+            # piped into python in the target instead of being copied
+            # there first, which saves a few file operations per task.
+            # Keep a value the caller set in the environment.
+            env = os.environ.copy()
+            env.setdefault("ANSIBLE_PIPELINING", "True")
+
             self.logger.info(f"running ansible playbook {playbook}")
-            process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
             for line in process.stdout:
                 if logf:
                     logf.write(line)

@@ -893,6 +893,9 @@ Used to configure the network.
                ]
   }
   ```
+- Playbooks run with the `chroot` connection and with Ansible pipelining
+  enabled (`ANSIBLE_PIPELINING=True`). To disable pipelining, set
+  `ANSIBLE_PIPELINING=False` in the installer's environment.
 
 ### _"no_unmount":_ (optional, only for debugging purpose)
 - In case of failure or just to understand the target better.
